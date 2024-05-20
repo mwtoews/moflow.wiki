@@ -2,7 +2,7 @@
 
 ## File or file-like class
 
-* Handles PathLike or str to files to open for reading or writing
+* Handles PathLike or str to files to open for reading or writing (e.g. [this](https://stackoverflow.com/a/26590797/))
 * But also file-like objects for reading or writing
 * Allow context manager? Auto close or not?
 * For reading, allow tri-status of not read / partially read / fully read (perhaps `read=` `False`/`None`/`True`?)
