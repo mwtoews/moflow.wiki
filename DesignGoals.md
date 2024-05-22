@@ -1,6 +1,15 @@
 # Design goals
 
-## File or file-like class
+## Packages and package files
+
+* Treat as a hierarchy, where each item has one parent and zero or more children objects
+* If item is a file, read the top-level of children, but perhaps hold off reading sub-children, unless user-specified? Some files may not exist.
+* Each part is part of the hierarchy too, consisting of scalars, lists, dicts and/or tabular components
+* Track objects like ruamel.yaml?
+* `__init__` method recrates everything
+* `load()`/`write()` methods instantiates a file reader / writer object
+
+## File Reader/Writer
 
 * Handles PathLike or str to files to open for reading or writing (e.g. [this](https://stackoverflow.com/a/26590797/))
 * But also file-like objects for reading or writing
@@ -15,11 +24,3 @@
 * Read full index of records, provide as numpy array and/or pandas frame method
 * Don't read full file into memory, but have as a file-like pointer with special methods
 * Eventually write methods?
-
-## Packages and package files
-
-* Treat as a hierarchy, where each item has one parent and zero or more children objects
-* If item is a file, read the top-level of children, but perhaps hold off reading sub-children, unless user-specified?
-* Each file has list of optional parts
-* Each part is part of the hierarchy too, consisting of lists, dicts and/or tabular components
-* Track comments, like ruamel.yaml?
